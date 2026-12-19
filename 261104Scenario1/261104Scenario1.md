@@ -1,5 +1,5 @@
 ## 1. DB 운영 中
-<img src="5.CTAS.JPG" width="50%">
+<img src="5.CTAS.JPG" width="75%">
 
 ```SQL
 create tablespace data_tbs datafile '/u01/app/oracle/oradata/ORATEST19C/data_tbs02.dbf' size 5m;
@@ -13,7 +13,7 @@ select count(*) from hr.emp;
 
 
 ## 2. DB Down 後 Control File 손실
-<img src="6.rm.JPG" width="50%">
+<img src="6.rm.JPG" width="75%">
 
 ```SQL
 shutdown immediate;
@@ -25,7 +25,7 @@ shutdown immediate;
 
 
 ## 3. DB Open 시도
-<img src="7.startup.JPG" width="50%">
+<img src="7.startup.JPG" width="75%">
 
 ```SQL
 startup
@@ -44,7 +44,7 @@ select instance_name, status from v$instance;
 
 
 ## 4. 
-<img src="8.cp.JPG" width="50%">
+<img src="8.cp.JPG" width="75%">
 
 ```SQL
 ! cp /home/oracle/backup/dontouch/control01.ctl /u01/app/oracle/oradata/ORATEST19C/
@@ -61,7 +61,7 @@ select instance_name, status from v$instance;
 
 
 ## 5. Recover
-<img src="9.recover.JPG" width="50%">
+<img src="9.recover.JPG" width="75%">
 
 ```SQL
 recover database using backup controlfile;
@@ -74,7 +74,7 @@ auto
 
 
 ## 6. Current Redo Log File Check
-<img src="10.vim.JPG" width="50%">
+<img src="10.vim.JPG" width="75%">
 
 ```SQL
 ! vim /u01/app/oracle/diag/rdbms/oratest19c/oratest19c/trace/alert_oratest19c.log
@@ -86,7 +86,7 @@ auto
 
 
 ## 7. Recover 재시도
-<img src="11.recover.JPG" width="50%">
+<img src="11.recover.JPG" width="75%">
 
 ```SQL
 recover database using backup controlfile;
@@ -100,7 +100,7 @@ recover database using backup controlfile;
 
 ## 8. Control File 재생성
 ### 8-1. Trace File 생성 後 DB Down
-<img src="12.trace.JPG" width="50%">
+<img src="12.trace.JPG" width="75%">
 
 ```SQL
 alter database backup controlfile to trace as '/home/oracle/backup/dontouch/control_trace.txt';
@@ -111,7 +111,7 @@ shutdown abort;
 
 
 ### 8-2. Trace File 內 필요 부분 발췌
-<img src="13.trace.JPG" width="50%">
+<img src="13.trace.JPG" width="75%">
 
 ```SQL
 ! vim /home/oracle/backup/dontouch/control_trace.txt
@@ -155,7 +155,7 @@ ALTER TABLESPACE TEMP ADD TEMPFILE '/u01/app/oracle/oradata/ORATEST19C/temp01.db
 
 
 ### 8-3. nomount 시점까지 DB Open 後 발췌한 부분 붙여넣기
-<img src="14.open.JPG" width="50%">
+<img src="14.open.JPG" width="75%">
 
 ```SQL
 startup nomount;
@@ -178,7 +178,7 @@ ALTER TABLESPACE TEMP ADD TEMPFILE '/u01/app/oracle/oradata/ORATEST19C/temp01.db
 
 
 #### 8-4-CASE2.
-<img src="14-2open.JPG" width="50%">
+<img src="14-2.open.JPG" width="75%">
 
 ```SQL
 recover database;
@@ -193,7 +193,7 @@ ALTER TABLESPACE TEMP ADD TEMPFILE '/u01/app/oracle/oradata/ORATEST19C/temp01.db
 
 
 ## 9. 
-<img src="15.done.JPG" width="50%">
+<img src="15.done.JPG" width="75%">
 
 ```SQL
 select count(*) from hr.emp2;
